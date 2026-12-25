@@ -7,7 +7,16 @@ window.TAXI_CONFIG = {
     "Kololi",
     "Bakau",
     "Brikama",
+    "Lamin",
     "Other destination"
   ],
-  drivers: []
+  drivers: [
+    {
+      name: "Alpha Jallow",
+      phone: "220833117980",
+      plate: "BJL 1234 B",
+      vehicle: "Sedan",
+      active: true
+    }
+  ]
 };

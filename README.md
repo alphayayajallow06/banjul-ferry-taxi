@@ -39,7 +39,7 @@ Edit `config.js`. Each driver is one object in the `drivers` array:
 - `phone` must be the full international number using digits only, with the country code and no `+`, spaces, or punctuation. For The Gambia, the country code is `220`.
 - Set `active: false` to hide a driver without deleting their details.
 - Only publish a driver's number, name, and vehicle details with their permission. This file is public when the site is deployed.
-- The example config starts with no drivers: add the real drivers before launch.
+- Keep each driver inside the `drivers` array brackets (`[` and `]`), including when there is only one driver. Separate multiple driver objects with commas.
 
 The destinations and terminal name are in the same file. Change them there if you replicate the app for another terminal.
 
