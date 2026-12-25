@@ -14,10 +14,11 @@ A simple, mobile-first taxi directory and WhatsApp booking page for people arriv
 
 ## Run it locally
 
-1. Download or clone this repository.
+1. Download the **complete repository ZIP**: on the GitHub repository page choose **Code → Download ZIP**. Do not download files one at a time. Extract the ZIP; the `banjul-ferry-taxi` folder must contain `index.html`, `styles.css`, `app.js`, `config.js`, and `favicon.svg`.
 2. Open `config.js` and add consenting, verified drivers (instructions below).
-3. Open `index.html` in a browser. WhatsApp booking links work locally; the QR code needs a deployed public URL.
-4. On a phone, test that a listed driver's WhatsApp and telephone number are correct.
+3. On Windows, double-click `START-WINDOWS.bat`. It opens the local app in your browser and starts the server. Keep the command window open while using the app; press **Ctrl+C** there to stop it.
+4. On Mac/Linux, open a terminal in the folder containing `index.html`, run `python3 -m http.server 8000 --bind 127.0.0.1`, and visit `http://localhost:8000`.
+5. WhatsApp booking links work locally after a driver and destination are selected. The QR code is only available after the app has a public web address.
 
 No build step or package installation is required.
 
