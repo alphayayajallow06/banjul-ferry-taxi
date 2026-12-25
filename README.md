@@ -1,2 +1,88 @@
-# banjul-ferry-taxi
-Simple WhatsApp taxi booking and driver directory for Banjul Ferry Terminal
+# Banjul Ferry Taxi
+
+A simple, mobile-first taxi directory and WhatsApp booking page for people arriving at Banjul Ferry Terminal. Passengers choose a destination, select a listed taxi, and open a pre-filled WhatsApp message to that driver before leaving the ferry.
+
+## What it does
+
+- Shows each participating driver's name, vehicle plate, and WhatsApp/call number.
+- Lets a passenger select a destination, optionally enter their name, and choose the number of passengers.
+- Opens WhatsApp with a ready-to-send request addressed directly to the chosen driver.
+- Offers a call button as a fallback and a QR code that points to the deployed booking page.
+- Does not require an app install, account, database, or server.
+
+**Important:** WhatsApp opens the passenger's app with a draft message. The passenger must review and tap **Send**. This starter is not an automated WhatsApp bot and does not guarantee a taxi or fare. Agree the fare and pickup details with the driver before travelling.
+
+## Run it locally
+
+1. Download or clone this repository.
+2. Open `config.js` and add consenting, verified drivers (instructions below).
+3. Open `index.html` in a browser. WhatsApp booking links work locally; the QR code needs a deployed public URL.
+4. On a phone, test that a listed driver's WhatsApp and telephone number are correct.
+
+No build step or package installation is required.
+
+## Add or update taxi drivers
+
+Edit `config.js`. Each driver is one object in the `drivers` array:
+
+```js
+{
+  name: "Driver display name",
+  phone: "2201234567",
+  plate: "BJL 1234 A",
+  vehicle: "Sedan",
+  active: true
+}
+```
+
+- `phone` must be the full international number using digits only, with the country code and no `+`, spaces, or punctuation. For The Gambia, the country code is `220`.
+- Set `active: false` to hide a driver without deleting their details.
+- Only publish a driver's number, name, and vehicle details with their permission. This file is public when the site is deployed.
+- The example config starts with no drivers: add the real drivers before launch.
+
+The destinations and terminal name are in the same file. Change them there if you replicate the app for another terminal.
+
+## Publish the app and make the terminal QR code
+
+This is a static website. GitHub Pages is a free way to publish it:
+
+1. Push the files to the repository's `main` branch.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+4. Wait for GitHub Pages to publish the site. Copy the public URL shown in Pages.
+5. Open that URL on a phone and test both **Book this taxi on WhatsApp** and **Call**.
+6. On the site, the QR code under **Scan to book** links to the site's current public address. Print it on a sign at the ferry terminal. Scan the printed sign with a phone camera and confirm it opens the booking page.
+
+The QR image is created by `api.qrserver.com` from the public site URL. It contains only the booking-page address, not a passenger's details. The page itself still works if that QR image service is unavailable; print a QR for the site URL using another trusted QR generator as a fallback.
+
+## Replicate this for another location
+
+1. Copy the repository files into a new repository or website folder.
+2. In `config.js`, change `terminalName`, the pickup wording in `app.js`, the destination list, and driver entries.
+3. Use international-format driver phone numbers and get permission to publish them.
+4. Publish the static files at a stable HTTPS URL.
+5. Scan-test the QR code and test booking links on both Android and iPhone.
+6. Print the QR with a short instruction such as “Scan to choose your destination and message a taxi driver.”
+
+No secrets belong in `config.js`; everything in the static site can be viewed by visitors.
+
+## How a booking works
+
+1. Passenger scans the terminal QR or visits the site.
+2. Passenger chooses a destination and taxi, then enters optional details.
+3. The site builds a message and opens `wa.me` for the driver's number.
+4. Passenger reviews and sends it in WhatsApp.
+5. Driver and passenger confirm availability, pickup point, and fare directly.
+
+The app does not store passenger details, send messages automatically, take payment, or verify drivers. The passenger's device and WhatsApp account are needed to send the request. The driver needs WhatsApp for messages; the call fallback uses the device's telephone app.
+
+## Files
+
+- `index.html` — accessible page structure.
+- `styles.css` — responsive layout and styling.
+- `app.js` — destination selection, driver cards, booking links, and QR display.
+- `config.js` — terminal settings, destinations, and driver directory.
+
+## Operations and privacy
+
+Keep the driver list current. Remove or deactivate drivers promptly when they stop participating, and periodically call each number to confirm it still belongs to that driver. The public listing can expose a driver's phone number and plate to anyone with the URL. Do not add passenger tracking or private passenger information to this static app.
