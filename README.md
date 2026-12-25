@@ -44,7 +44,7 @@ The destinations and terminal name are in the same file. Change them there if yo
 
 ## Publish the app and make the terminal QR code
 
-This is a static website. GitHub Pages is a free way to publish it:
+This is a static website. GitHub Pages can publish it; availability for a private repository depends on your GitHub plan. If Pages is unavailable, you can deploy these static files through another web host:
 
 1. Push the files to the repository's `main` branch.
 2. On GitHub, open **Settings → Pages**.
