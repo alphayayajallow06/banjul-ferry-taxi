@@ -1,13 +1,13 @@
-# Banjul Ferry Taxi
+# Taxi Chauffeurr
 
-A simple, mobile-first taxi directory and WhatsApp booking page for people arriving at Banjul Ferry Terminal. Passengers choose a destination, select a listed taxi, and open a pre-filled WhatsApp message to that driver before leaving the ferry.
+A simple, mobile-first taxi directory and WhatsApp booking page. Passengers choose a destination, select a listed taxi, and open a pre-filled WhatsApp message to that driver. The pickup location is configured separately from the Taxi Chauffeurr brand.
 
 ## What it does
 
 - Shows each participating driver's name, vehicle plate, and WhatsApp/call number.
 - Lets a passenger select a destination, optionally enter their name, and choose the number of passengers.
 - Opens WhatsApp with a ready-to-send request addressed directly to the chosen driver.
-- Offers a call button as a fallback and a QR code that points to the deployed booking page.
+- Offers a call button as a fallback and a button to download a QR code for the deployed booking page.
 - Does not require an app install, account, database, or server.
 
 **Important:** WhatsApp opens the passenger's app with a draft message. The passenger must review and tap **Send**. This starter is not an automated WhatsApp bot and does not guarantee a taxi or fare. Agree the fare and pickup details with the driver before travelling.
@@ -52,9 +52,9 @@ This is a static website. GitHub Pages can publish it; availability for a privat
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
 4. Wait for GitHub Pages to publish the site. Copy the public URL shown in Pages.
 5. Open that URL on a phone and test both **Book this taxi on WhatsApp** and **Call**.
-6. On the site, the QR code under **Scan to book** links to the site's current public address. Print it on a sign at the ferry terminal. Scan the printed sign with a phone camera and confirm it opens the booking page.
+6. On the site, choose **Download booking QR** to save a QR image linking to the site's current public address. Print it for passengers and scan-test it with a phone camera.
 
-The QR image is created by `api.qrserver.com` from the public site URL. It contains only the booking-page address, not a passenger's details. The page itself still works if that QR image service is unavailable; print a QR for the site URL using another trusted QR generator as a fallback.
+The QR image is created by `api.qrserver.com` from the public site URL when the download button is clicked. It contains only the booking-page address, not a passenger's details. The page itself still works if that QR image service is unavailable; create a QR for the site URL using another trusted QR generator as a fallback.
 
 ## Replicate this for another location
 

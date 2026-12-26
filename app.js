@@ -15,11 +15,12 @@
     return;
   }
 
+  const brandName = config.brandName || "Taxi Chauffeurr";
   const terminalName = config.terminalName || "Ferry Terminal";
-  document.title = terminalName + " | Choose a taxi";
-  document.getElementById("terminal-name").textContent = terminalName;
+  document.title = brandName + " | Choose a taxi";
+  document.getElementById("brand-name").textContent = brandName;
   document.getElementById("pickup-name").textContent = config.pickupName || terminalName;
-  document.getElementById("footer-terminal").textContent = terminalName;
+  document.getElementById("footer-brand").textContent = brandName;
 
   config.destinations.forEach(function (destination) {
     const option = document.createElement("option");
@@ -146,24 +147,19 @@
   });
 
   function showQrCode() {
-    const qr = document.getElementById("site-qr");
+    const download = document.getElementById("download-qr");
     const message = document.getElementById("qr-message");
     const url = window.location.href.split("#")[0];
     const host = window.location.hostname;
     const isLocalHost = host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
     if (!/^https?:$/.test(window.location.protocol) || isLocalHost) {
-      message.textContent = "Publish this page to a public web address to create its QR code.";
       return;
     }
 
-    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=" + encodeURIComponent(url);
-    qr.hidden = false;
+    download.href = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=12&format=png&download=1&data=" + encodeURIComponent(url);
+    download.download = "taxi-chauffeurr-booking-qr.png";
+    download.hidden = false;
     message.hidden = true;
-    qr.addEventListener("error", function () {
-      qr.hidden = true;
-      message.hidden = false;
-      message.textContent = "QR image unavailable. Print a QR code for " + url;
-    });
   }
 
   renderDrivers();

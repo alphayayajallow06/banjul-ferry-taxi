@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0e4b3b">
-    <meta name="description" content="Choose your destination and contact a taxi driver at Banjul Ferry Terminal on WhatsApp.">
-    <title>Banjul Ferry Taxi | Choose a taxi</title>
+    <meta name="description" content="Choose your destination and contact a Taxi Chauffeurr driver on WhatsApp.">
+    <title>Taxi Chauffeurr | Choose a taxi</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="config.js" defer></script>
@@ -13,9 +13,9 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Banjul Ferry Taxi home">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span>Ferry Taxi</span>
+      <a class="brand" href="#" aria-label="Taxi Chauffeurr home">
+        <span class="brand-mark" aria-hidden="true">Alf</span>
+        <span>Taxi Chauffeurr</span>
       </a>
       <a class="help-link" href="#how-it-works">How it works</a>
     </header>
@@ -23,9 +23,9 @@
     <main>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Arriving at <span id="terminal-name">Banjul Ferry Terminal</span></p>
-          <h1 id="page-title">Your taxi,<br><span>before you step off.</span></h1>
-          <p class="intro">Choose where you’re going, pick a taxi, and message the driver on WhatsApp.</p>
+          <p class="eyebrow"><span class="status-dot"></span> Taxi rides by <span id="brand-name">Taxi Chauffeurr</span></p>
+          <h1 id="page-title">Your taxi,<br><span>ready when you are.</span></h1>
+          <p class="intro">Choose your destination and message your driver directly on WhatsApp.</p>
         </div>
         <div class="route-card" aria-label="Pickup location">
           <span class="route-icon" aria-hidden="true">⌖</span>
@@ -88,15 +88,12 @@
             <div class="qr-heading">
               <span class="qr-icon" aria-hidden="true">⌁</span>
               <div>
-                <h2 id="qr-title">Scan to book</h2>
-                <p>Keep this page handy for your next arrival.</p>
+                <h2 id="qr-title">Booking QR code</h2>
+                <p>Download a QR code that opens this booking page.</p>
               </div>
             </div>
-            <div id="qr-container" class="qr-container">
-              <img id="site-qr" alt="QR code to open the taxi booking page" width="180" height="180" hidden>
-              <p id="qr-message" class="qr-message">The booking QR appears here after this site is published.</p>
-            </div>
-            <p class="qr-caption">Scan with your phone camera</p>
+            <a id="download-qr" class="button button-whatsapp qr-download" hidden>Download booking QR</a>
+            <p id="qr-message" class="qr-message">Publish this page online to download its QR code.</p>
           </section>
 
           <section id="how-it-works" class="note-card">
@@ -114,7 +111,7 @@
     </main>
 
     <footer>
-      <span id="footer-terminal">Banjul Ferry Terminal</span>
+      <span id="footer-brand">Taxi Chauffeurr</span>
       <span>Local taxi contacts · Message directly on WhatsApp</span>
     </footer>
   </body>
