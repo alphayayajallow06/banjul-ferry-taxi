@@ -1,6 +1,6 @@
 # Taxi Chauffeurr
 
-A simple, mobile-first taxi directory and WhatsApp booking page. Passengers choose a destination, select a listed taxi, and open a pre-filled WhatsApp message to that driver. The pickup location is configured separately from the Taxi Chauffeurr brand.
+A simple, mobile-first taxi directory and WhatsApp booking page. Passengers choose a destination, select a listed taxi, and open a pre-filled WhatsApp message to that driver.
 
 ## What it does
 
@@ -41,7 +41,7 @@ Edit `config.js`. Each driver is one object in the `drivers` array:
 - Only publish a driver's number, name, and vehicle details with their permission. This file is public when the site is deployed.
 - Keep each driver inside the `drivers` array brackets (`[` and `]`), including when there is only one driver. Separate multiple driver objects with commas.
 
-The destinations and terminal name are in the same file. Change them there if you replicate the app for another terminal.
+The destinations, pickup name, and terminal name are in the same file. Change them there if you replicate the app for another location.
 
 ## Publish the app and make the terminal QR code
 

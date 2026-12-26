@@ -1,7 +1,7 @@
 window.TAXI_CONFIG = {
   brandName: "Taxi Chauffeurr",
   terminalName: "Banjul Ferry Terminal",
-  pickupName: "Banjul Ferry Terminal arrivals",
+  pickupName: "Taxi Chauffeurr",
   destinations: [
     "Banjul",
     "Serrekunda",

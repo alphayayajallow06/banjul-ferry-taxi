@@ -1,15 +1,16 @@
 :root {
   color-scheme: light;
-  --green: #0e4b3b;
-  --green-dark: #09382d;
-  --green-soft: #e9f4ef;
-  --ink: #172620;
-  --muted: #64716c;
-  --line: #e5eae7;
+  --green: #14594b;
+  --green-dark: #103f36;
+  --green-soft: #eaf3f0;
+  --ink: #172622;
+  --muted: #687772;
+  --line: #e4eae7;
   --paper: #ffffff;
-  --page: #f7f9f7;
-  --gold: #efb341;
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  --page: #f4f7f6;
+  --gold: #e9b65b;
+  --shadow: 0 10px 32px rgba(22, 53, 43, 0.06);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -22,10 +23,11 @@ body {
   background: var(--page);
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .topbar {
-  height: 72px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -37,24 +39,11 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--green-dark);
-  font: 800 17px "Trebuchet MS", Arial, sans-serif;
+  gap: 12px;
+  color: var(--ink);
+  font: 750 19px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   text-decoration: none;
-  letter-spacing: -0.5px;
-}
-
-.brand-mark {
-  min-width: 39px;
-  height: 31px;
-  display: grid;
-  place-items: center;
-  padding: 0 5px;
-  border-radius: 9px;
-  color: white;
-  background: var(--green);
-  font-size: 11px;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.7px;
 }
 
 .help-link {
@@ -62,6 +51,7 @@ body {
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
+  transition: color 0.18s ease;
 }
 
 .help-link:hover {
@@ -77,14 +67,16 @@ main {
 .hero {
   position: relative;
   overflow: hidden;
-  margin: 28px 0 30px;
-  min-height: 251px;
-  padding: 37px 43px 31px;
-  border-radius: 18px;
+  margin: 30px 0 32px;
+  min-height: 266px;
+  padding: 43px 46px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
   color: white;
   background:
-    radial-gradient(ellipse at 87% 14%, rgba(86, 155, 112, 0.28), transparent 34%),
-    linear-gradient(113deg, #0b4939 0%, #0c4033 56%, #113c33 100%);
+    radial-gradient(ellipse at 83% 3%, rgba(122, 184, 155, 0.22), transparent 38%),
+    linear-gradient(118deg, #123f36 0%, #164d41 56%, #1c5949 100%);
+  box-shadow: 0 20px 46px rgba(18, 63, 54, 0.15);
 }
 
 .hero::after {
@@ -134,18 +126,18 @@ p {
 
 h1 {
   margin-bottom: 8px;
-  font: 800 clamp(30px, 4vw, 42px)/1.12 "Trebuchet MS", Arial, sans-serif;
-  letter-spacing: -1.6px;
+  font: 750 clamp(32px, 4vw, 46px)/1.1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -1.8px;
 }
 
 h1 span {
-  color: #f0bf61;
+  color: #f3c878;
 }
 
 .intro {
   margin: 0;
   color: #d6e5de;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .route-card {
@@ -202,7 +194,7 @@ h1 span {
 
 .booking-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 310px;
   align-items: start;
   gap: 24px;
 }
@@ -215,13 +207,13 @@ h1 span {
 .qr-card,
 .note-card {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--paper);
-  box-shadow: 0 3px 14px rgba(25, 54, 41, 0.035);
+  box-shadow: var(--shadow);
 }
 
 .journey-panel {
-  padding: 23px 25px 20px;
+  padding: 27px 28px 23px;
 }
 
 .section-heading {
@@ -246,7 +238,7 @@ h1 span {
 
 .section-heading h2 {
   margin: 1px 0 4px;
-  font: 700 16px "Trebuchet MS", Arial, sans-serif;
+  font: 700 16px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.2px;
 }
 
@@ -274,18 +266,19 @@ input {
   width: 100%;
   height: 45px;
   padding: 0 12px;
-  border: 1px solid #dfe5e1;
-  border-radius: 8px;
+  border: 1px solid #dce5e0;
+  border-radius: 10px;
   outline: none;
   color: var(--ink);
   background: #fff;
-  font: 500 13px "Trebuchet MS", Arial, sans-serif;
+  font: 500 14px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 select:focus,
 input:focus {
-  border-color: #3a8b6b;
-  box-shadow: 0 0 0 3px rgba(58, 139, 107, 0.12);
+  border-color: #3c9279;
+  box-shadow: 0 0 0 4px rgba(60, 146, 121, 0.13);
 }
 
 input::placeholder {
@@ -336,11 +329,18 @@ input::placeholder {
 }
 
 .driver-card {
-  padding: 17px;
+  padding: 19px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: white;
-  box-shadow: 0 3px 14px rgba(25, 54, 41, 0.035);
+  box-shadow: 0 5px 18px rgba(25, 54, 41, 0.045);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.driver-card:hover {
+  transform: translateY(-2px);
+  border-color: #cfddd6;
+  box-shadow: 0 12px 26px rgba(25, 54, 41, 0.08);
 }
 
 .driver-identity {
@@ -358,12 +358,12 @@ input::placeholder {
   border-radius: 12px;
   color: var(--green);
   background: var(--green-soft);
-  font: 700 16px "Trebuchet MS", Arial, sans-serif;
+  font: 700 16px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .driver-identity h3 {
   margin: 0 0 3px;
-  font: 700 14px "Trebuchet MS", Arial, sans-serif;
+  font: 700 14px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .driver-identity p {
@@ -403,7 +403,7 @@ input::placeholder {
   border-radius: 4px;
   color: #303b36;
   background: white;
-  font: 700 11px "Trebuchet MS", Arial, sans-serif;
+  font: 700 11px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .driver-actions {
@@ -418,12 +418,12 @@ input::placeholder {
   justify-content: center;
   padding: 8px 10px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 9px;
   text-align: center;
   text-decoration: none;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .button[hidden] {
@@ -432,11 +432,14 @@ input::placeholder {
 
 .button-whatsapp {
   color: white;
-  background: var(--green);
+  background: linear-gradient(135deg, #176652, #145747);
+  box-shadow: 0 5px 12px rgba(20, 89, 75, 0.13);
 }
 
 .button-whatsapp:hover {
   background: var(--green-dark);
+  box-shadow: 0 7px 16px rgba(20, 89, 75, 0.2);
+  transform: translateY(-1px);
 }
 
 .button-whatsapp[aria-disabled="true"] {
@@ -446,8 +449,8 @@ input::placeholder {
 }
 
 .button-call {
-  border-color: #e3e8e4;
-  color: #42514a;
+  border-color: #dfe7e2;
+  color: #344840;
   background: white;
 }
 
@@ -467,7 +470,7 @@ input::placeholder {
 .empty-state strong {
   display: block;
   margin-bottom: 6px;
-  font: 700 14px "Trebuchet MS", Arial, sans-serif;
+  font: 700 14px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .empty-state p {
@@ -483,8 +486,8 @@ input::placeholder {
 }
 
 .qr-card {
-  padding: 19px;
-  text-align: center;
+  padding: 22px;
+  text-align: left;
 }
 
 .qr-heading {
@@ -509,7 +512,7 @@ input::placeholder {
 .qr-heading h2,
 .note-card h2 {
   margin: 0 0 4px;
-  font: 700 14px "Trebuchet MS", Arial, sans-serif;
+  font: 700 14px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .qr-heading p {
@@ -533,7 +536,7 @@ input::placeholder {
 }
 
 .note-card {
-  padding: 18px;
+  padding: 21px;
 }
 
 .note-card h2 {
@@ -596,7 +599,7 @@ footer {
   gap: 12px;
   padding: 18px max(6vw, calc((100vw - 1200px) / 2));
   border-top: 1px solid var(--line);
-  color: #87918c;
+  color: #73817a;
   background: white;
   font-size: 10px;
 }

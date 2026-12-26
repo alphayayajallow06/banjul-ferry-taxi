@@ -17,8 +17,7 @@
 
   const brandName = config.brandName || "Taxi Chauffeurr";
   const terminalName = config.terminalName || "Ferry Terminal";
-  document.title = brandName + " | Choose a taxi";
-  document.getElementById("brand-name").textContent = brandName;
+  document.title = brandName;
   document.getElementById("pickup-name").textContent = config.pickupName || terminalName;
   document.getElementById("footer-brand").textContent = brandName;
 
